@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>GPT‑5の凄さ — 何が変わった？何ができる？</title>
+<meta name="description" content="OpenAI GPT‑5の新機能・強化点・活用例を1ページで分かりやすく。推論精度、長文理解、エージェント化、コーディング力、表現力、信頼性の進化をプロフェッショナルに解説。" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0d12; --card:#121521; --muted:#9aa4b2; --text:#eef2f7; --brand:#6aa6ff; --brand2:#9b8cff; --acc:#20d1b4; --line:#212634;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:linear-gradient(180deg,#0b0d12 0%,#0d121a 100%);color:var(--text);font-family:Inter,Noto Sans JP,system-ui,-apple-system,Segoe UI,Roboto,"Hiragino Kaku Gothic ProN","メイリオ",sans-serif}
+a{color:var(--brand);text-decoration:none}
+a:hover{opacity:.9}
+.container{width:min(1100px,92vw);margin:0 auto}
+header{position:sticky;top:0;backdrop-filter:saturate(180%) blur(8px);background:rgba(11,13,18,.6);border-bottom:1px solid var(--line);z-index:10}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+.logo{display:flex;gap:.6rem;align-items:center;font-weight:800;letter-spacing:.2px}
+.logo .dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand2))}
+.btn{display:inline-flex;align-items:center;gap:.5rem;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#0b0d12;padding:10px 14px;border-radius:10px;font-weight:700}
+.btn.secondary{background:#1a2030;color:var(--text);border:1px solid var(--line)}
+.hero{padding:64px 0 36px}
+.hero .title{font-size:clamp(28px,5vw,48px);line-height:1.1;font-weight:800;margin:0 0 14px}
+.hero .lead{color:var(--muted);font-size:clamp(15px,2.6vw,18px);max-width:820px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.badge{font-size:12px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted);background:#0f1320}
+.grid{display:grid;gap:18px}
+.cards{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:28px 0 10px}
+.card{background:linear-gradient(180deg,#11162a 0%,#0f1322 100%);border:1px solid var(--line);border-radius:16px;padding:18px;position:relative;overflow:hidden}
+.card h3{margin:2px 0 8px;font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.6}
+.card .icon{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,#182035,#12182a);border:1px solid #20263a;margin-bottom:10px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:6px 0 36px}
+.kpi{padding:18px;border:1px solid var(--line);border-radius:14px;background:#101628}
+.kpi .num{font-weight:800;font-size:28px;color:#cfe2ff}
+.kpi .cap{color:var(--muted);font-size:13px}
+.section{padding:40px 0}
+.section h2{font-size:22px;margin:0 0 10px}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.list .item{display:flex;gap:10px;align-items:flex-start;background:#0f1423;border:1px solid var(--line);padding:12px;border-radius:12px}
+.code{font-family: ui-monospace,SFMono-Regular,Menlo,monospace;background:#0b0f1b;border:1px solid var(--line);border-radius:12px;padding:14px;color:#cfe2ff;font-size:13px;overflow:auto}
+.footer{border-top:1px solid var(--line);color:var(--muted);padding:24px 0 48px}
+.toggle{background:#101628;border:1px solid var(--line);border-radius:12px;padding:8px 10px;color:var(--muted)}
+/* light mode */
+.light{--bg:#ffffff; --card:#ffffff; --muted:#475569; --text:#0b1220; --brand:#2563eb; --brand2:#7c3aed; --acc:#0ea5a4; --line:#e5e7eb;}
+.light body{background:linear-gradient(180deg,#ffffff 0%,#f7f9fd 100%)}
+.light header{background:rgba(255,255,255,.7)}
+.light .card,.light .kpi,.light .item,.light .toggle{background:#fff}
+</style>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <div class="logo"><span class="dot"></span>GPT‑5 Brief</div>
+    <div style="display:flex;gap:10px">
+      <button class="toggle" id="mode">ダーク/ライト</button>
+      <a class="btn secondary" href="#faq">FAQ</a>
+      <a class="btn" href="#get">はじめる</a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <h1 class="title">GPT‑5の凄さを一枚に。<br/>推論・信頼性・エージェントが一段上へ。</h1>
+    <p class="lead">
+      GPT‑5は、複雑な推論を自動で切り替える統合思考、256k級の長文理解、誤情報のさらに低い発生率、そして“動いて仕事を片づける”エージェント性能を強化。文章表現・コーディング・資料化・自動化――すべての基礎能力が底上げされました。
+    </p>
+    <div class="cta">
+      <a class="btn" href="#features">主要アップデートを見る</a>
+      <a class="btn secondary" href="#use">活用アイデア集</a>
+    </div>
+    <div class="badges">
+      <span class="badge">高精度推論</span>
+      <span class="badge">256kコンテキスト</span>
+      <span class="badge">ハルシネーション抑制</span>
+      <span class="badge">自律エージェント</span>
+      <span class="badge">マルチモーダル</span>
+    </div>
+  </section>
+
+  <section class="grid kpis">
+    <div class="kpi">
+      <div class="num">256k</div>
+      <div class="cap">トークン文脈で長期プロジェクトも余裕</div>
+    </div>
+    <div class="kpi">
+      <div class="num">↓ Hallucination</div>
+      <div class="cap">誤情報率がさらに低減。根拠提示が上手く</div>
+    </div>
+    <div class="kpi">
+      <div class="num">Auto‑Reason</div>
+      <div class="cap">入力に応じて深い思考モードへ自動遷移</div>
+    </div>
+    <div class="kpi">
+      <div class="num">Agent+</div>
+      <div class="cap">調査→実行→資料化まで半自律で完了</div>
+    </div>
+  </section>
+
+  <section id="features" class="section">
+    <h2>主要アップデート</h2>
+    <div class="grid cards">
+      <article class="card">
+        <div class="icon">🧠</div>
+        <h3>統合思考と自動切替</h3>
+        <p>軽い応答から難問推論まで、最適モードを自動選択。計画立案や仕様設計など“段取り思考”が安定。</p>
+      </article>
+      <article class="card">
+        <div class="icon">📚</div>
+        <h3>超ロング文脈</h3>
+        <p>最大256kトークン級の長文理解。長い会議録・契約書・コードベースの横断も一気通貫で。</p>
+      </article>
+      <article class="card">
+        <div class="icon">🧾</div>
+        <h3>信頼性の向上</h3>
+        <p>ハルシネーション抑制と「不確かな時は保留」の姿勢。根拠や前提条件を明示する返し方が上手。</p>
+      </article>
+      <article class="card">
+        <div class="icon">🛠️</div>
+        <h3>コーディング・自動化</h3>
+        <p>UI付きのWebアプリやスクリプトを素早く生成。ツール呼び出しや外部サービス連携の設計も安定。</p>
+      </article>
+      <article class="card">
+        <div class="icon">🧩</div>
+        <h3>エージェント性能</h3>
+        <p>調査→要約→ファイル生成→フォーム操作など複数ステップを半自律に。進捗と判断を逐次説明。</p>
+      </article>
+      <article class="card">
+        <div class="icon">🎨</div>
+        <h3>表現力と自然な対話</h3>
+        <p>専門文書から詩的表現まで質感が向上。人格プリセットを切替え、用途に合う声色で伴走。</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="use" class="section">
+    <h2>活用アイデア（すぐ効く）</h2>
+    <div class="list">
+      <div class="item"><strong>調査→PDF一括</strong>：公式情報を収集→1枚資料に整形→配布リンク生成まで。</div>
+      <div class="item"><strong>業務秘書</strong>：メール下書き、議事録作成、カレンダー登録、次会議のアジェンダ自動提案。</div>
+      <div class="item"><strong>コード共同制作</strong>：要件からUI/API/テストまで雛形生成→修正→デプロイ支援。</div>
+      <div class="item"><strong>学習コーチ</strong>：目標からカリキュラム作成、弱点分析、日次ドリル出題、進捗トラッキング。</div>
+      <div class="item"><strong>ドキュメント整備</strong>：社内Wikiの統合、仕様の差分抽出、変更履歴から要注意点の通知。</div>
+      <div class="item"><strong>顧客対応の知恵袋</strong>：ナレッジ検索→一貫した返答案→CRM追記までの半自動化。</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>エージェンティックに使うコツ（プロンプト雛形）</h2>
+    <div class="code">
+目的：神奈川県の子育て支援を1ページPDFに。<br/>
+前提：公式情報を優先、出典URLを併記。<br/>
+手順：1) 必要情報の定義 2) 公式サイト巡回 3) 要点整理 4) A4レイアウト 5) PDF出力。<br/>
+制約：A4縦、800字以内、図版1個、見出し3つ。<br/>
+出力：完了後に根拠URL、想定所要時間、改善案を提示。
+    </div>
+  </section>
+
+  <section id="faq" class="section">
+    <h2>FAQ</h2>
+    <div class="list">
+      <div class="item"><strong>Q. GPT‑4と何が違う？</strong><br/>A. 推論の自動切替・長文安定・エージェント実行の確度が段違い。根拠の出し方も改善。</div>
+      <div class="item"><strong>Q. 使い分けは？</strong><br/>A. 会話・軽作業は従来モデルでもOK。複雑な調査・設計・自動化はGPT‑5が最適。</div>
+      <div class="item"><strong>Q. 準備することは？</strong><br/>A. 目的・前提・制約・出力形式を最初に与えると、エージェントとしての精度が上がります。</div>
+    </div>
+  </section>
+
+  <section id="get" class="section">
+    <h2>はじめる</h2>
+    <p class="lead">まずは、いつもやっている反復作業を一つ選んで、GPT‑5に「目的・前提・手順・制約・出力」を渡してみてください。小さな自動化から、効果が一番わかります。</p>
+    <div class="cta" style="margin-top:14px">
+      <a class="btn" href="#">GPT‑5で試す</a>
+      <a class="btn secondary" href="#">テンプレートをコピー</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer container">
+  <div>© 2025 GPT‑5 Brief. 記載の内容は利用環境により異なる場合があります。</div>
+</footer>
+
+<script>
+const btn=document.getElementById('mode');
+btn.addEventListener('click',()=>document.documentElement.classList.toggle('light'));
+</script>
+</body>
+</html>
